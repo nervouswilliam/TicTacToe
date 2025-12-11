@@ -1,0 +1,317 @@
+/* :root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+} */
+:root {
+    /* Light Theme */
+    --primary-color: #3f51b5; /* Blue/Purple */
+    --secondary-color: #ffc107; /* Soft Gold */
+    --background-color: #f7f9fa; /* Off-white, main background */
+    --card-background: white; /* Card/Container background */
+    --text-color: #333;
+    --border-color: #ccc;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+
+    --cell-size-desktop: 120px;
+    --cell-size-mobile: 90px;
+}
+
+/* Dark Theme Overrides */
+.dark-theme {
+    --primary-color: #7986cb; /* Lighter blue for dark contrast */
+    --secondary-color: #ffeb3b; /* Brighter gold for dark contrast */
+    --background-color: #121212; /* Darkest grey, main background */
+    --card-background: #1e1e1e; /* Slightly lighter dark grey for cards */
+    --text-color: #e0e0e0; /* Off-white text */
+    --border-color: #444;
+    --shadow-color: rgba(0, 0, 0, 0.4);
+}
+
+body {
+    font-family: sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+#root {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.container {
+    background-color: var(--card-background);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--shadow-color);
+    text-align: center;
+    max-width: 450px;
+    width: 100%;
+}
+
+h1 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+/* --- Status & Controls --- */
+.status-message {
+    font-size: 1.2em;
+    min-height: 20px;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.reset-button, .theme-toggle-button {
+    padding: 10px 15px;
+    font-size: 1em;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.reset-button:hover, .theme-toggle-button:hover {
+    background-color: #303f9f;
+    transform: translateY(-1px);
+}
+
+/* --- Game Board Styling --- */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 5px;
+    width: fit-content;
+    margin: 20px auto;
+    border: 3px solid var(--border-color);
+    border-radius: 8px;
+    padding: 5px;
+}
+
+.cell {
+    width: var(--cell-size-desktop);
+    height: var(--cell-size-desktop);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3em;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: var(--card-background);
+    transition: background-color 0.1s, color 0.1s;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+.cell:hover:not(.occupied) {
+    background-color: var(--background-color);
+}
+
+.cell.occupied {
+    cursor: default;
+}
+
+/* Player Colors */
+.cell.player-X {
+    color: var(--primary-color);
+}
+
+.cell.player-O {
+    color: var(--secondary-color);
+}
+
+.cell.removable {
+    /* Subtle highlight for the oldest piece */
+    border: 3px dashed var(--secondary-color);
+}
+
+/* --- Modal Styling --- */
+.modal-overlay {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: var(--card-background);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 5px 15px var(--shadow-color);
+}
+
+/* --- Game Mode Card Styles --- */
+
+.mode-selection-grid {
+    display: grid;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.mode-card {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    padding: 20px;
+    border-radius: 8px;
+    border: 2px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.mode-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 10px var(--shadow-color);
+    transform: translateY(-2px);
+}
+
+.mode-card.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    border-style: dashed;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.card-icon {
+    font-size: 1.8em;
+    margin-right: 10px;
+    color: var(--primary-color);
+}
+
+.card-title {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.card-description {
+    font-size: 0.9em;
+    color: var(--text-color);
+    margin-top: 5px;
+    line-height: 1.4;
+}
+
+.note {
+    margin-top: 15px;
+    font-size: 0.9em;
+    color: var(--text-color);
+}
+
+
+/* --- Responsive Design (Mobile) --- */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px 15px;
+    }
+    
+    .board {
+        grid-gap: 3px;
+    }
+
+    .cell {
+        width: var(--cell-size-mobile);
+        height: var(--cell-size-mobile);
+        font-size: 2.5em;
+    }
+    .controls {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
